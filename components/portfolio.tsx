@@ -13,7 +13,7 @@ import {
   Layers3,
   X,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import portrait from "../assets/myPhoto.jpeg";
 
 const roles = [
@@ -71,6 +71,99 @@ const projects = [
     className: "project-card--wide",
     artwork: "next-art",
     icon: ArrowDownRight,
+  },
+];
+
+const services = [
+  {
+    number: "01",
+    category: "DESIGN",
+    title: "UI/UX Design",
+    id: "room-design",
+    projects: [
+      {
+        image:
+          "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=700&q=80",
+        alt: "Mobile app interface displayed on a phone",
+        title: "Expense Tracker App",
+        description:
+          "A clearer, calmer way to keep up with everyday spending.",
+      },
+      {
+        image:
+          "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80",
+        alt: "Financial dashboard with charts and analytics",
+        title: "Fintech Dashboard",
+        description:
+          "Complex financial insights made easy to scan and understand.",
+      },
+    ],
+  },
+  {
+    number: "02",
+    category: "BUILD",
+    title: "App Development",
+    id: "room-apps",
+    projects: [
+      {
+        image:
+          "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=80",
+        alt: "Colorful retro arcade game cabinet",
+        title: "Brick Breaker Game",
+        description: "A lively arcade classic rebuilt for quick, satisfying play.",
+      },
+      {
+        image:
+          "https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=700&q=80",
+        alt: "Dice used for a tabletop game",
+        title: "Dice App",
+        description: "A tiny, playful companion for your next game night.",
+      },
+    ],
+  },
+  {
+    number: "03",
+    category: "WEB",
+    title: "Web Development",
+    id: "room-web",
+    projects: [
+      {
+        image:
+          "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=700&q=80",
+        alt: "Responsive website layout on a computer screen",
+        title: "Portfolio Website",
+        description: "A responsive home for standout work and ideas.",
+      },
+      {
+        image:
+          "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=700&q=80",
+        alt: "Customer completing an online payment",
+        title: "E-commerce Website",
+        description: "A smooth storefront from first browse to checkout.",
+      },
+    ],
+  },
+  {
+    number: "04",
+    category: "CREATE",
+    title: "Graphic Design",
+    id: "room-graphics",
+    projects: [
+      {
+        image:
+          "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=700&q=80",
+        alt: "Bold, colorful brand identity design",
+        title: "Brand Identity",
+        description: "A distinctive visual language built to be remembered.",
+      },
+      {
+        image:
+          "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=700&q=80",
+        alt: "Social media content displayed on a phone",
+        title: "Social Media Kit",
+        description: "Scroll-stopping templates with a consistent voice.",
+      },
+    ],
   },
 ];
 
@@ -270,6 +363,113 @@ function ProjectCard({
   );
 }
 
+function ServicesSection() {
+  const [openDoor, setOpenDoor] = useState<number | null>(null);
+  const doorButtons = useRef<Array<HTMLButtonElement | null>>([]);
+
+  useEffect(() => {
+    if (openDoor === null) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpenDoor(null);
+      doorButtons.current[openDoor]?.focus();
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [openDoor]);
+
+  return (
+    <section
+      id="services"
+      className="services-section"
+      aria-labelledby="services-title"
+    >
+      <div className="services-heading">
+        <p className="services-eyebrow">A little curiosity goes a long way</p>
+        <h2 id="services-title">Magic happens behind the doors</h2>
+        <p className="services-intro">
+          Pick a door and step into a few things I’ve made.
+        </p>
+      </div>
+      <div className="services-grid">
+        {services.map((service, index) => {
+          const isOpen = openDoor === index;
+
+          return (
+            <article
+              className={`door-card${isOpen ? " is-open" : ""}`}
+              key={service.id}
+            >
+              <div className="door-scene">
+                <div
+                  className="door-room"
+                  id={service.id}
+                  aria-hidden={!isOpen}
+                  inert={!isOpen}
+                >
+                  <div className="door-room-heading">
+                    <span>Selected work · {service.number}</span>
+                    <h3>{service.title}</h3>
+                  </div>
+                  <div className="door-projects">
+                    {service.projects.map((project) => (
+                      <article className="door-project" key={project.title}>
+                        <img
+                          src={project.image}
+                          alt={project.alt}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <div className="door-project-copy">
+                          <h4>{project.title}</h4>
+                          <p>{project.description}</p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                  <button
+                    className="door-close"
+                    type="button"
+                    aria-label={`Close ${service.title} door`}
+                    onClick={() => {
+                      setOpenDoor(null);
+                      doorButtons.current[index]?.focus();
+                    }}
+                  >
+                    ×
+                  </button>
+                </div>
+                <button
+                  className="door-face"
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={service.id}
+                  ref={(element) => {
+                    doorButtons.current[index] = element;
+                  }}
+                  onClick={() =>
+                    setOpenDoor((current) => (current === index ? null : index))
+                  }
+                >
+                  <span className="door-number">
+                    {service.number} / {service.category}
+                  </span>
+                  <span className="door-title">{service.title}</span>
+                  <span className="door-hint">
+                    Click to open <span aria-hidden="true">↗</span>
+                  </span>
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 function Portfolio() {
   const [skillsOpen, setSkillsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -298,6 +498,7 @@ function Portfolio() {
           </a>
           <div className="nav-links">
             <a href="#home">Home</a>
+            <a href="#services">Services</a>
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
             <a href="#contact">Contact</a>
@@ -403,6 +604,8 @@ function Portfolio() {
             </button>
           </motion.div>
         </section>
+
+        <ServicesSection />
 
         <section id="projects" className="projects-section">
           <div className="section-heading">
