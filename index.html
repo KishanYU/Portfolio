@@ -346,6 +346,377 @@
             opacity: 1;
             transform: translateY(0);
         }
+
+        /* Interactive service doors */
+        .magic-doors-section {
+            --doors-bg: #080b12;
+            --doors-panel: #111722;
+            --doors-text: #f5f4f0;
+            --doors-muted: #a4a9b5;
+            width: 100%;
+            max-width: none;
+            padding: 6rem max(1.5rem, calc((100% - 1320px) / 2));
+            color: var(--doors-text);
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(77, 91, 137, 0.18), transparent 58%),
+                var(--doors-bg);
+            overflow: hidden;
+        }
+
+        .doors-heading {
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto 2.8rem;
+        }
+
+        .doors-eyebrow {
+            margin-bottom: 0.8rem;
+            color: #aab4ca;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.22em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .doors-heading h2 {
+            margin-bottom: 0.7rem;
+            color: var(--doors-text);
+            font-size: clamp(2.2rem, 5vw, 4.5rem);
+            letter-spacing: -0.06em;
+            line-height: 1.06;
+            text-align: center;
+            background: none;
+            -webkit-text-fill-color: currentColor;
+        }
+
+        .doors-intro {
+            color: var(--doors-muted);
+            font-size: 0.98rem;
+            text-align: center;
+        }
+
+        .doors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 1rem;
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            perspective: 1800px;
+        }
+
+        .door-card {
+            min-width: 0;
+            --door-accent: #bc91ff;
+            --door-glow: rgba(188, 145, 255, 0.22);
+        }
+
+        .door-card:nth-child(2) {
+            --door-accent: #70d7c2;
+            --door-glow: rgba(112, 215, 194, 0.2);
+        }
+
+        .door-card:nth-child(3) {
+            --door-accent: #f2a66f;
+            --door-glow: rgba(242, 166, 111, 0.2);
+        }
+
+        .door-card:nth-child(4) {
+            --door-accent: #f17e9d;
+            --door-glow: rgba(241, 126, 157, 0.2);
+        }
+
+        .door-scene {
+            position: relative;
+            height: 510px;
+            perspective: 1400px;
+            isolation: isolate;
+        }
+
+        .door-room,
+        .door-face {
+            position: absolute;
+            inset: 0;
+            border-radius: 0.9rem;
+        }
+
+        .door-room {
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 1.25rem 1rem 1rem;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 0%, var(--door-glow), transparent 62%),
+                linear-gradient(155deg, #1a202c, #0d1119 72%);
+            box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.65), 0 0 35px var(--door-glow);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 350ms ease, visibility 350ms ease, box-shadow 500ms ease;
+        }
+
+        .door-card.is-open .door-room {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .door-room-heading {
+            min-height: 3.2rem;
+            padding-right: 1.8rem;
+        }
+
+        .door-room-heading span {
+            display: block;
+            margin-bottom: 0.25rem;
+            color: var(--door-accent);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .door-room-heading h3 {
+            color: var(--doors-text);
+            font-size: 1rem;
+            line-height: 1.2;
+        }
+
+        .door-projects {
+            display: grid;
+            flex: 1;
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
+            min-height: 0;
+            margin-top: 0.6rem;
+        }
+
+        .door-project {
+            min-height: 0;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 0.65rem;
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        .door-project img {
+            display: block;
+            width: 100%;
+            height: 105px;
+            object-fit: cover;
+            background: #202735;
+        }
+
+        .door-project-copy {
+            padding: 0.55rem 0.65rem 0.65rem;
+        }
+
+        .door-project h4 {
+            margin-bottom: 0.15rem;
+            color: #f6f5f2;
+            font-size: 0.77rem;
+            line-height: 1.3;
+        }
+
+        .door-project p {
+            color: #abb2bf;
+            font-size: 0.66rem;
+            line-height: 1.4;
+        }
+
+        .door-close {
+            position: absolute;
+            z-index: 4;
+            top: 0.75rem;
+            right: 0.75rem;
+            display: grid;
+            width: 2rem;
+            height: 2rem;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: white;
+            background: rgba(6, 9, 15, 0.72);
+            cursor: pointer;
+            font: inherit;
+            font-size: 1.15rem;
+            line-height: 1;
+            transition: background 180ms ease, transform 180ms ease;
+        }
+
+        .door-close:hover {
+            transform: rotate(90deg);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .door-face {
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 1.35rem;
+            overflow: hidden;
+            border: 1px solid color-mix(in srgb, var(--door-accent) 48%, transparent);
+            color: #fff;
+            background:
+                linear-gradient(145deg, rgba(255, 255, 255, 0.11), transparent 35%),
+                linear-gradient(160deg, color-mix(in srgb, var(--door-accent) 25%, #222633), #11151e 75%);
+            box-shadow:
+                inset 8px 0 15px rgba(255, 255, 255, 0.035),
+                inset -12px 0 20px rgba(0, 0, 0, 0.25),
+                0 16px 35px rgba(0, 0, 0, 0.38);
+            cursor: pointer;
+            text-align: left;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            transition:
+                transform 850ms cubic-bezier(0.2, 0.75, 0.18, 1),
+                box-shadow 350ms ease,
+                filter 350ms ease;
+        }
+
+        .door-face::before {
+            position: absolute;
+            inset: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 0.55rem;
+            content: "";
+            pointer-events: none;
+        }
+
+        .door-face::after {
+            position: absolute;
+            top: 50%;
+            right: 1.15rem;
+            width: 0.55rem;
+            height: 0.55rem;
+            border: 2px solid color-mix(in srgb, var(--door-accent) 70%, white);
+            border-radius: 50%;
+            background: #141721;
+            box-shadow: 0 0 13px var(--door-glow);
+            content: "";
+            transform: translateY(-50%);
+        }
+
+        .door-face:hover,
+        .door-face:focus-visible {
+            z-index: 3;
+            filter: brightness(1.13);
+            box-shadow: 0 0 30px var(--door-glow), 0 18px 35px rgba(0, 0, 0, 0.42);
+            transform: rotateY(-7deg) rotateX(1deg);
+        }
+
+        .door-face:focus-visible,
+        .door-close:focus-visible {
+            outline: 2px solid var(--door-accent);
+            outline-offset: 4px;
+        }
+
+        .door-card.is-open .door-face,
+        .door-card.is-open .door-face:hover,
+        .door-card.is-open .door-face:focus-visible {
+            box-shadow: 16px 18px 35px rgba(0, 0, 0, 0.42);
+            transform: rotateY(-102deg);
+        }
+
+        .door-number {
+            position: relative;
+            z-index: 1;
+            color: var(--door-accent);
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+        }
+
+        .door-title {
+            position: relative;
+            z-index: 1;
+            max-width: 10ch;
+            font-size: clamp(1.6rem, 2.3vw, 2.25rem);
+            font-weight: 800;
+            letter-spacing: -0.065em;
+            line-height: 0.98;
+        }
+
+        .door-hint {
+            position: relative;
+            z-index: 1;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 1000px) {
+            .doors-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .door-scene {
+                height: 490px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .magic-doors-section {
+                padding: 4.5rem 1.1rem;
+            }
+
+            .doors-heading {
+                margin-bottom: 2rem;
+            }
+
+            .doors-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.85rem;
+            }
+
+            .door-scene {
+                height: 350px;
+                transition: height 550ms cubic-bezier(0.2, 0.75, 0.18, 1);
+            }
+
+            .door-card.is-open .door-scene {
+                height: 535px;
+            }
+
+            .door-face {
+                padding: 1.5rem;
+            }
+
+            .door-title {
+                max-width: 12ch;
+                font-size: clamp(2rem, 10vw, 3rem);
+            }
+
+            .door-room {
+                padding: 1.2rem;
+            }
+
+            .door-projects {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.55rem;
+            }
+
+            .door-project img {
+                height: 105px;
+            }
+
+            .door-project-copy {
+                padding: 0.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .door-scene,
+            .door-face,
+            .door-room,
+            .door-close {
+                transition-duration: 0.01ms;
+            }
+        }
     </style>
 </head>
 <body>
@@ -354,6 +725,7 @@
             <li><h2 class="logo">Kishan</h2></li>
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
+            <li><a href="#services">Services</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><button id="modeToggle">🌙 Dark</button></li>
@@ -407,6 +779,147 @@
                     <div class="skill-progress" data-width="80%"></div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <section id="services" class="magic-doors-section animate" aria-labelledby="doors-title">
+        <div class="doors-heading">
+            <p class="doors-eyebrow">A little curiosity goes a long way</p>
+            <h2 id="doors-title">Magic happens behind the doors</h2>
+            <p class="doors-intro">Pick a door and step into a few things I’ve made.</p>
+        </div>
+        <div class="doors-grid" id="serviceDoors">
+            <article class="door-card" data-service-door>
+                <div class="door-scene">
+                    <div class="door-room" id="room-design" aria-hidden="true" inert>
+                        <div class="door-room-heading">
+                            <span>Selected work · 01</span>
+                            <h3>UI/UX Design</h3>
+                        </div>
+                        <div class="door-projects">
+                            <article class="door-project">
+                                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Mobile app interface displayed on a phone" loading="lazy" decoding="async">
+                                <div class="door-project-copy">
+                                    <h4>Expense Tracker App</h4>
+                                    <p>A clearer, calmer way to keep up with everyday spending.</p>
+                                </div>
+                            </article>
+                            <article class="door-project">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Financial dashboard with charts and analytics" loading="lazy" decoding="async">
+                                <div class="door-project-copy">
+                                    <h4>Fintech Dashboard</h4>
+                                    <p>Complex financial insights made easy to scan and understand.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <button class="door-close" type="button" data-service-close aria-label="Close UI/UX Design door">×</button>
+                    </div>
+                    <button class="door-face" type="button" aria-expanded="false" aria-controls="room-design">
+                        <span class="door-number">01 / DESIGN</span>
+                        <span class="door-title">UI/UX<br>Design</span>
+                        <span class="door-hint">Click to open <span aria-hidden="true">↗</span></span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="door-card" data-service-door>
+                <div class="door-scene">
+                    <div class="door-room" id="room-apps" aria-hidden="true" inert>
+                        <div class="door-room-heading">
+                            <span>Selected work · 02</span>
+                            <h3>App Development</h3>
+                        </div>
+                        <div class="door-projects">
+                            <article class="door-project">
+                                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Colorful retro arcade game cabinet" loading="lazy" decoding="async">
+                                <div class="door-project-copy">
+                                    <h4>Brick Breaker Game</h4>
+                                    <p>A lively arcade classic rebuilt for quick, satisfying play.</p>
+                                </div>
+                            </article>
+                            <article class="door-project">
+                                <img src="https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Dice used for a tabletop game" loading="lazy" decoding="async">
+                                <div class="door-project-copy">
+                                    <h4>Dice App</h4>
+                                    <p>A tiny, playful companion for your next game night.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <button class="door-close" type="button" data-service-close aria-label="Close App Development door">×</button>
+                    </div>
+                    <button class="door-face" type="button" aria-expanded="false" aria-controls="room-apps">
+                        <span class="door-number">02 / BUILD</span>
+                        <span class="door-title">App<br>Development</span>
+                        <span class="door-hint">Click to open <span aria-hidden="true">↗</span></span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="door-card" data-service-door>
+                <div class="door-scene">
+                    <div class="door-room" id="room-web" aria-hidden="true" inert>
+                        <div class="door-room-heading">
+                            <span>Selected work · 03</span>
+                            <h3>Web Development</h3>
+                        </div>
+                        <div class="door-projects">
+                            <article class="door-project">
+                                <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Responsive website layout on a computer screen" loading="lazy" decoding="async">
+                                <div class="door-project-copy">
+                                    <h4>Portfolio Website</h4>
+                                    <p>A responsive home for standout work and ideas.</p>
+                                </div>
+                            </article>
+                            <article class="door-project">
+                                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Customer completing an online payment" loading="lazy" decoding="async">
+                                <div class="door-project-copy">
+                                    <h4>E-commerce Website</h4>
+                                    <p>A smooth storefront from first browse to checkout.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <button class="door-close" type="button" data-service-close aria-label="Close Web Development door">×</button>
+                    </div>
+                    <button class="door-face" type="button" aria-expanded="false" aria-controls="room-web">
+                        <span class="door-number">03 / WEB</span>
+                        <span class="door-title">Web<br>Development</span>
+                        <span class="door-hint">Click to open <span aria-hidden="true">↗</span></span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="door-card" data-service-door>
+                <div class="door-scene">
+                    <div class="door-room" id="room-graphics" aria-hidden="true" inert>
+                        <div class="door-room-heading">
+                            <span>Selected work · 04</span>
+                            <h3>Graphic Design</h3>
+                        </div>
+                        <div class="door-projects">
+                            <article class="door-project">
+                                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Bold, colorful brand identity design" loading="lazy" decoding="async">
+                                <div class="door-project-copy">
+                                    <h4>Brand Identity</h4>
+                                    <p>A distinctive visual language built to be remembered.</p>
+                                </div>
+                            </article>
+                            <article class="door-project">
+                                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Social media content displayed on a phone" loading="lazy" decoding="async">
+                                <div class="door-project-copy">
+                                    <h4>Social Media Kit</h4>
+                                    <p>Scroll-stopping templates with a consistent voice.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <button class="door-close" type="button" data-service-close aria-label="Close Graphic Design door">×</button>
+                    </div>
+                    <button class="door-face" type="button" aria-expanded="false" aria-controls="room-graphics">
+                        <span class="door-number">04 / CREATE</span>
+                        <span class="door-title">Graphic<br>Design</span>
+                        <span class="door-hint">Click to open <span aria-hidden="true">↗</span></span>
+                    </button>
+                </div>
+            </article>
         </div>
     </section>
 
@@ -498,6 +1011,50 @@
         }, { threshold: 0.15 });
 
         document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+
+        // Keep the service doors mutually exclusive and keyboard accessible.
+        const serviceDoors = document.querySelectorAll('[data-service-door]');
+        serviceDoors.forEach(card => {
+            const door = card.querySelector('.door-face');
+            const room = document.getElementById(door.getAttribute('aria-controls'));
+            const closeButton = card.querySelector('[data-service-close]');
+
+            door.addEventListener('click', () => {
+                const shouldOpen = !card.classList.contains('is-open');
+                serviceDoors.forEach(otherCard => {
+                    const otherDoor = otherCard.querySelector('.door-face');
+                    const otherRoom = document.getElementById(otherDoor.getAttribute('aria-controls'));
+                    otherCard.classList.remove('is-open');
+                    otherDoor.setAttribute('aria-expanded', 'false');
+                    otherRoom.setAttribute('aria-hidden', 'true');
+                    otherRoom.inert = true;
+                });
+
+                if (shouldOpen) {
+                    card.classList.add('is-open');
+                    door.setAttribute('aria-expanded', 'true');
+                    room.setAttribute('aria-hidden', 'false');
+                    room.inert = false;
+                }
+            });
+
+            closeButton.addEventListener('click', () => {
+                card.classList.remove('is-open');
+                door.setAttribute('aria-expanded', 'false');
+                room.setAttribute('aria-hidden', 'true');
+                room.inert = true;
+                door.focus();
+            });
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                const openCard = document.querySelector('[data-service-door].is-open');
+                if (openCard) {
+                    openCard.querySelector('[data-service-close]').click();
+                }
+            }
+        });
 
         // Skill bars animation
         document.addEventListener('DOMContentLoaded', () => {
